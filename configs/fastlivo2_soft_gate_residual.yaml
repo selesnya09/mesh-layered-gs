@@ -1,0 +1,39 @@
+scene:
+  manifest: data/fastlivo2_scene/scene.json
+  image_scale: 0.5
+
+mesh:
+  path: data/fastlivo2_scene/mesh/scene.ply
+  depth_cache: data/fastlivo2_scene/mesh_depth
+  far_depth_m: 30.0
+  confidence_edge_scale_m: 0.04
+
+gaussians:
+  num_points: 200000
+  tangent_scale_multiplier: 1.25
+  normal_to_tangent_ratio: 0.18
+  initial_opacity: 0.65
+  residual_fraction: 0.30
+  residual_band_m: 0.08
+
+visibility:
+  mode: soft
+  base_margin_m: 0.04
+  uncertainty_margin_m: 0.20
+  temperature_m: 0.025
+
+training:
+  iterations: 15000
+  learning_rate_means: 0.00016
+  learning_rate_scales: 0.005
+  learning_rate_quats: 0.001
+  learning_rate_opacities: 0.025
+  learning_rate_colors: 0.0025
+  ssim_weight: 0.20
+  seed: 0
+  device: cuda
+  log_interval: 50
+
+output:
+  run_dir: runs/fastlivo2_soft_gate_residual
+

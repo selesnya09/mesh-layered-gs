@@ -1,0 +1,4 @@
+# Install the matching PyTorch build first. Example for CUDA 12.4:
+# pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+gsplat>=1.4,<2
+
